@@ -28,5 +28,8 @@ export const heroItem: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: EASE } },
 };
 
-// Standard viewport config for scroll reveals (animate once when 30% in view).
-export const viewportOnce = { once: true, amount: 0.3 } as const;
+// Standard viewport config for scroll reveals (animate once when the element
+// starts entering). Keep `amount` small: on mobile, stacked grids (Services,
+// Testimonials) become several viewport-heights tall, so a high threshold like
+// 0.3 can never be satisfied and the reveal — and the whole section — never fires.
+export const viewportOnce = { once: true, amount: 0.15 } as const;
