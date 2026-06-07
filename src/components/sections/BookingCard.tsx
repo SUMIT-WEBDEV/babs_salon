@@ -2,16 +2,11 @@
 
 import { useState, type FormEvent } from "react";
 import { siteConfig } from "@/lib/siteConfig";
-import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { submitLead } from "@/lib/leads";
 import type { BookingFormValues } from "@/types";
 import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
-import {
-  ArrowRightIcon,
-  PhoneIcon,
-  WhatsAppIcon,
-} from "@/components/ui/icons";
+import { ArrowRightIcon, CheckIcon, PhoneIcon } from "@/components/ui/icons";
 
 const today = () => {
   const d = new Date();
@@ -53,13 +48,10 @@ export default function BookingCard() {
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
-    // 1) Log the lead to the Google Sheet (fire-and-forget, never blocks).
+    // Save the lead to the Google Sheet (fire-and-forget, never blocks the UI).
     submitLead(values);
-    // 2) Open WhatsApp with the details pre-filled — synchronous so it isn't
-    //    caught by popup blockers.
-    const url = buildWhatsAppLink(siteConfig.whatsapp, values, siteConfig.name);
-    window.open(url, "_blank", "noopener,noreferrer");
     setSent(true);
+    setValues(empty); // clear the form so it's ready for the next booking
   };
 
   const fieldBase =
@@ -83,8 +75,8 @@ export default function BookingCard() {
                   </span>
                 </h2>
                 <p className="max-w-sm text-sm leading-relaxed text-charcoal/70">
-                  Tell us what you need and tap a button — your details open
-                  straight in WhatsApp so we can confirm your slot in minutes.
+                  Tell us what you need and we&apos;ll get back to you to confirm
+                  your slot — usually within minutes.
                 </p>
                 <div className="flex items-center gap-3 pt-2">
                   <span className="flex h-11 w-11 items-center justify-center rounded-full bg-charcoal text-gold">
@@ -245,8 +237,7 @@ export default function BookingCard() {
                       type="submit"
                       className="inline-flex flex-1 items-center justify-center gap-2 rounded-pill bg-charcoal px-6 py-3.5 text-sm font-medium uppercase tracking-widest text-cream transition-all duration-300 hover:bg-gold hover:text-charcoal hover:shadow-gold"
                     >
-                      <WhatsAppIcon className="h-4 w-4" />
-                      Book on WhatsApp
+                      Book Now
                       <ArrowRightIcon className="h-4 w-4" />
                     </button>
                     <a
@@ -262,13 +253,13 @@ export default function BookingCard() {
                       role="status"
                       className="flex items-center gap-2 rounded-xl bg-green-600/10 px-4 py-2.5 text-sm font-medium text-green-700"
                     >
-                      <WhatsAppIcon className="h-4 w-4" />
-                      Request sent! We&apos;ve saved your details and opened
-                      WhatsApp to confirm.
+                      <CheckIcon className="h-4 w-4" />
+                      Request sent! We&apos;ve saved your details — we&apos;ll
+                      contact you shortly to confirm.
                     </p>
                   ) : (
                     <p className="pt-1 text-center text-xs text-charcoal/50 sm:text-left">
-                      No spam — your request reaches us instantly on WhatsApp.
+                      No spam — we&apos;ll only contact you about your booking.
                     </p>
                   )}
                 </form>
