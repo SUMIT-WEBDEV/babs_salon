@@ -3,7 +3,11 @@ import { buildWhatsAppLink } from "@/lib/whatsapp";
 import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
 import Button from "@/components/ui/Button";
-import { PhoneIcon, WhatsAppIcon } from "@/components/ui/icons";
+import {
+  ArrowRightIcon,
+  PhoneIcon,
+  WhatsAppIcon,
+} from "@/components/ui/icons";
 
 export default function ContactCTA() {
   const waLink = buildWhatsAppLink(siteConfig.whatsapp, {}, siteConfig.name);
@@ -35,9 +39,19 @@ export default function ContactCTA() {
             Book your appointment in seconds. We can&apos;t wait to pamper you.
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-            <Button href={waLink} target="_blank" rel="noopener noreferrer" size="lg">
+            <Button href="#booking" size="lg">
+              Book Now
+              <ArrowRightIcon className="h-4 w-4" />
+            </Button>
+            <Button
+              href={waLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="outline"
+              size="lg"
+            >
               <WhatsAppIcon className="h-4 w-4" />
-              Book on WhatsApp
+              Chat on WhatsApp
             </Button>
             <Button
               href={`tel:${siteConfig.phoneTel}`}
