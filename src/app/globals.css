@@ -1,26 +1,113 @@
 @import "tailwindcss";
 
+/*
+ * ──────────────────────────────────────────────────────────────────────────
+ *  DESIGN TOKENS — dark luxury + gold.
+ *  Tailwind v4 reads these @theme values and auto-generates utilities like
+ *  bg-charcoal, text-gold, font-serif, rounded-card, shadow-gold, etc.
+ * ──────────────────────────────────────────────────────────────────────────
+ */
+@theme {
+  /* Colors */
+  --color-charcoal: #14110e; /* page background */
+  --color-charcoal-deep: #0f0d0b; /* darker panels / footer */
+  --color-charcoal-soft: #1d1915; /* raised cards on dark */
+  --color-gold: #c9a86a; /* primary accent */
+  --color-gold-bright: #d4af37; /* hover / highlights */
+  --color-gold-soft: #e7d3a8; /* subtle gold text */
+  --color-cream: #f5f1e8; /* primary text on dark */
+  --color-cream-panel: #efe7d6; /* light booking / feature panels */
+  --color-muted: #b8ad97; /* secondary text on dark */
+  --color-line: #2a241d; /* hairline borders on dark */
+
+  /* Fonts — bound to the next/font CSS variables set in layout.tsx */
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-script: var(--font-script), "Brush Script MT", cursive;
+
+  /* Radii */
+  --radius-pill: 9999px;
+  --radius-card: 1.25rem;
+}
+
+/* Custom shadow utilities (work with variants like hover:). */
+@utility shadow-gold {
+  box-shadow: 0 18px 50px -18px rgba(201, 168, 106, 0.45);
+}
+@utility shadow-soft {
+  box-shadow: 0 22px 60px -24px rgba(0, 0, 0, 0.7);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  color-scheme: dark;
+  --section-y: clamp(4rem, 9vw, 8rem); /* vertical rhythm between sections */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-charcoal);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+}
+
+/* Smooth in-page anchor scrolling, offset for the sticky navbar. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+/* Decorative gold gradient hairline. */
+.gold-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-gold),
+    transparent
+  );
+}
+
+/* Accessible focus ring on dark. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-gold-bright);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Thin, elegant scrollbar. */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-charcoal-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
+
+/* Reduced-motion backstop (components also respect this via useReducedMotion). */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }
